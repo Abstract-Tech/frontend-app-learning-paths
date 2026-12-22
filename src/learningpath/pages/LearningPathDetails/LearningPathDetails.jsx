@@ -11,6 +11,7 @@ import {
   AccessTimeFilled,
   ChevronLeft,
 } from '@openedx/paragon/icons';
+import { getConfig } from '@edx/frontend-platform';
 import { getAuthenticatedUser } from '@edx/frontend-platform/auth';
 import {
   useLearningPathDetail, useCoursesByIds, useEnrollLearningPath, useOrganizations,
@@ -156,7 +157,11 @@ const LearningPathDetailPage = () => {
       requiredSkills,
       description,
       enrollmentDate,
+      sequential,
     } = detail;
+
+    // Only advertise a certificate when the deployment has the certificate plugin configured.
+    const certificatesEnabled = [true, 'true'].includes(getConfig().LEARNING_PATH_CERTIFICATES_ENABLED);
 
     // Hero section - same for both full view and enrolled view.
     const heroSection = (
@@ -233,13 +238,15 @@ const LearningPathDetailPage = () => {
                 </div>
               </div>
             )}
-            <div className="d-flex">
-              <Icon src={Award} className="mr-4 mb-3.5" />
-              <div>
-                <p className="mb-0 font-weight-bold">Certificate</p>
-                <p className="mb-0 text-muted">Awarded upon completing the learning path</p>
+            {certificatesEnabled && (
+              <div className="d-flex">
+                <Icon src={Award} className="mr-4 mb-3.5" />
+                <div>
+                  <p className="mb-0 font-weight-bold">Certificate</p>
+                  <p className="mb-0 text-muted">Awarded upon completing the learning path</p>
+                </div>
               </div>
-            </div>
+            )}
             <div className="d-flex">
               <Icon src={Calendar} className="mr-4 mb-3.5" />
               <div>
@@ -252,8 +259,10 @@ const LearningPathDetailPage = () => {
             <div className="d-flex">
               <Icon src={Person} className="mr-4 mb-3.5" />
               <div>
-                <p className="mb-0 font-weight-bold">Self-paced</p>
-                <p className="mb-0 text-muted">Progress at your own speed</p>
+                <p className="mb-0 font-weight-bold">{sequential ? 'Sequential' : 'Self-paced'}</p>
+                <p className="mb-0 text-muted">
+                  {sequential ? 'Complete the courses in order' : 'Progress at your own speed'}
+                </p>
               </div>
             </div>
           </Row>

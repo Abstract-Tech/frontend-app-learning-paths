@@ -48,7 +48,7 @@ const EditLearningPathPage = () => {
 
   const courseNameByKey = Object.fromEntries((coursesForPath || []).map((c) => [c.id, c.name]));
   const initialSteps = [...(detail.steps || [])]
-    .sort((a, b) => a.order - b.order)
+    .sort((a, b) => (a.order ?? Infinity) - (b.order ?? Infinity))
     .map((step) => ({
       courseKey: step.courseKey,
       name: courseNameByKey[step.courseKey] || step.courseKey,

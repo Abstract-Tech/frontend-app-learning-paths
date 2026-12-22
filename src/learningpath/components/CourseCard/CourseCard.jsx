@@ -90,7 +90,8 @@ export const CourseCard = ({
   const endDateObj = endDate ? new Date(endDate) : null;
 
   // Determine access text and override button text based on access dates.
-  if (startDateObj && startDateObj > currentDate) {
+  const isCompleted = status?.toLowerCase() === 'completed';
+  if (startDateObj && startDateObj > currentDate && !isCompleted) {
     // Course will start in the future.
     const startDateStr = startDateObj.toLocaleString(undefined, {
       month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short',

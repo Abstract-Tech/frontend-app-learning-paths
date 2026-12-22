@@ -39,7 +39,7 @@ const CoursesWithProgressList: React.FC<CoursesWithProgressListProps> = ({
   enrollmentDateInLearningPath = null,
   onCourseClick,
 }) => {
-  const finalIndicatorStatus: 'Completed' | 'Not started' = courses.every(course => course.status.toLowerCase() === 'completed') ? 'Completed' : 'Not started';
+  const finalIndicatorStatus: 'Completed' | 'Not started' = courses.length > 0 && courses.every(course => course.status.toLowerCase() === 'completed') ? 'Completed' : 'Not started';
 
   return (
     <div className="courses-with-progress-list">
@@ -53,7 +53,7 @@ const CoursesWithProgressList: React.FC<CoursesWithProgressListProps> = ({
           />
         </div>
       ))}
-      {courses.length > 0 && (
+      {finalIndicatorStatus === 'Completed' && (
         <div className="mb-3">
           <CompletionMessage completed={finalIndicatorStatus} />
         </div>
